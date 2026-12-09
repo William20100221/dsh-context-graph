@@ -88,7 +88,8 @@ once it has been quiet for 30 minutes, or as soon as a new chat of its workspace
 once between two regular indexes; after that, a new chat indexes it 5 minutes later unless you
 go back to it first, so a quick side question in another chat costs nothing. The first index creates
 `.context-graph/chats/<chat>/` with the chat's topics, the messages they cite and a `meta.json`
-holding its title, summary, dates and flags. From now on every message you send in this chat is
+holding its title, summary, dates and flags (the folder gets a `.gitignore` so git leaves it alone;
+delete that file to commit the memory). From now on every message you send in this chat is
 matched against the other shared chats of the workspace, and its next topic lines (or its next
 question about earlier work) also carry the one-line list of those chats.
 
