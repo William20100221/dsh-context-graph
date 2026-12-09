@@ -95,6 +95,7 @@ async function claimCid(dir) {
   const chats = await readChats(dir)
   let cid = chats.reduce((max, c) => Math.max(max, Number(c.meta.cid) || 0), 0) + 1
   await mkdir(claimsDir(dir), { recursive: true })
+  await keepOutOfGit(dir)
   for (; ; cid++) {
     try {
       await writeFile(join(claimsDir(dir), String(cid)), '', { flag: 'wx' })
@@ -103,6 +104,22 @@ async function claimCid(dir) {
       if (error?.code !== 'EEXIST') throw error
     }
   }
+}
+
+/**
+ * The memory holds chats word for word, so it stays out of git unless you choose otherwise: a
+ * `.gitignore` is written into the memory folder once (the marker in .cid says so). Delete it to
+ * commit the memory; it is not written again. Best effort: a read-only folder must not stop a chat.
+ */
+export async function keepOutOfGit(dir) {
+  const marker = join(claimsDir(dir), 'gitignore')
+  if (await exists(marker)) return
+  try {
+    await writeFile(join(dir, '.gitignore'), '# context-graph memory holds chats word for word. Delete this file to commit it.\n*\n', { flag: 'wx' })
+  } catch (error) {
+    if (error?.code !== 'EEXIST') return
+  }
+  await writeFile(marker, '').catch(() => {})
 }
 
 /**

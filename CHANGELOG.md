@@ -4,6 +4,12 @@ All notable changes to dsh-context-graph. Versions follow semver; each minor ver
 is one development cycle (audit, issues, fixes, independent review), documented in
 [docs/cycles](docs/cycles).
 
+## Unreleased
+
+- The memory folder (`.context-graph`) gets its own `.gitignore` when the first chat is numbered,
+  so chats stored word for word are not committed by accident with the workspace. Delete it to
+  commit the memory; it is not written again.
+
 ## 0.18.0 — 2026-11-26 — chat numbers count the chats that exist
 
 - Chats with memory are numbered 1..N and a new chat is N+1 (#109): deleting a chat's memory frees
